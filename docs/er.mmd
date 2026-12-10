@@ -1,0 +1,60 @@
+erDiagram
+  ROLE ||--o{ UTILISATEUR : has
+  UTILISATEUR ||--o{ MOUVEMENT : makes
+  UTILISATEUR |o--o{ MOUVEMENT : validates
+  ARTICLE ||--o{ EMPLACEMENT : "stored in"
+  EMPLACEMENT ||--o{ MOUVEMENT : "happens at"
+  ARTICLE ||--o{ MOUVEMENT : concerns
+  EVENEMENT ||--o| MOUVEMENT : produces
+  MOUVEMENT |o--o{ MOUVEMENT : corrects
+  ROLE {
+    int role_id PK
+    string nom
+    string permissions
+  }
+  UTILISATEUR {
+    int user_id PK
+    string nom
+    string badge_uid_hash
+    int role_id FK
+    int actif
+  }
+  ARTICLE {
+    int article_id PK
+    string reference
+    string designation
+    string type
+    float poids_unitaire_g
+    int seuil_bas
+  }
+  EMPLACEMENT {
+    int emplacement_id PK
+    string code
+    string type
+    int article_id FK
+    float tare_g
+    int capacite
+  }
+  EVENEMENT {
+    string event_id PK
+    string source_id
+    string uid_hash
+    float masse_avant_g
+    float masse_apres_g
+    string date_acquisition
+    string code_erreur
+  }
+  MOUVEMENT {
+    int mouvement_id PK
+    string event_id FK
+    string type
+    int user_id FK
+    int emplacement_id FK
+    int article_id FK
+    int quantite
+    string statut
+    int corrige_id FK
+    int valide_par FK
+    string date_validation
+    string date_mouvement
+  }

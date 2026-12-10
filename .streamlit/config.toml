@@ -1,0 +1,51 @@
+[theme]
+base = "dark"
+primaryColor = "#FF6B1A"
+orangeColor = "#FF6B1A"
+backgroundColor = "#141415"
+secondaryBackgroundColor = "#19191b"
+textColor = "#ededed"
+borderColor = "#2a2a2d"
+showWidgetBorder = true
+font = "IBM Plex Sans, system-ui, sans-serif"
+codeFont = "IBM Plex Mono, Consolas, monospace"
+headingFontWeights = [500, 500, 500, 500, 500, 500]
+baseRadius = "8px"
+baseFontSize = 15
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-500-normal.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-600-normal.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/ibm-plex-mono-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/ibm-plex-mono-latin-500-normal.woff2"
+weight = 500
+
+[theme.sidebar]
+backgroundColor = "#0f0f10"
+secondaryBackgroundColor = "#19191b"
+
+[server]
+headless = true
+enableStaticServing = true
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false

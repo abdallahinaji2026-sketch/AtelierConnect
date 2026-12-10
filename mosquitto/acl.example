@@ -1,0 +1,17 @@
+user atelier_bridge
+topic read atelier/+/event
+topic read atelier/admin/cmd
+topic write atelier/admin/ack
+topic write atelier/+/ack
+topic write atelier/bridge/status
+
+user atelier_dashboard
+topic write atelier/admin/cmd
+topic write atelier/SIM/event
+topic read atelier/admin/ack
+topic read atelier/bridge/status
+topic read atelier/SIM/ack
+
+user atelier_l01
+topic write atelier/L01/event
+topic read atelier/L01/ack
