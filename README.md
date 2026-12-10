@@ -2,6 +2,8 @@
 
 ESP32 + RC522 reader → MQTT (Mosquitto) → `bridge.py` → SQLite → Streamlit control-room dashboard.
 
+For the teacher's evaluation criteria, see the French [evidence guide](docs/GRILLE_EVALUATION.md).
+
 ## Install
 1. Python 3.11+, then `pip install -r requirements.txt`.
 2. Mosquitto on Windows: <https://mosquitto.org/download/>, then start the `mosquitto` service
