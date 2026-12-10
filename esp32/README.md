@@ -22,12 +22,11 @@ Use 3.3 V for the RC522. Do not connect its VCC to 5 V.
 
 1. Install the ESP32 board support in Arduino IDE and select **ESP32 Dev Module**.
 2. In Library Manager, install **MFRC522** and **PubSubClient**.
-3. Open `atelier_esp32/atelier_esp32.ino`. Copy
-   `atelier_esp32/secrets.h.example` to `atelier_esp32/secrets.h` and set
-   `WIFI_SSID`, `WIFI_PASSWORD`, `MQTT_HOST`, `MQTT_USERNAME`, and
-   `MQTT_PASSWORD` there. `MQTT_HOST` must be the Windows PC's private/LAN IPv4
-   address, not `localhost`. Keep this local secrets file private; it is ignored
-   by Git.
+3. Open `atelier_esp32/atelier_esp32.ino` and fill in the Wi-Fi and MQTT
+   placeholders at the top of the sketch. `MQTT_HOST` must be the Windows PC's
+   private/LAN IPv4 address, not `localhost`. The public GitHub copy contains
+   placeholders only: do not commit or push a local sketch after entering real
+   credentials.
 5. Use a trusted local Wi-Fi network shared by the ESP32 and PC. The Mosquitto
    broker must listen on the PC's LAN interface and Windows Firewall must allow
    inbound TCP port 1883 on the **Private** network profile. If Mosquitto is

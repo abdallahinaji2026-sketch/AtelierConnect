@@ -1,3 +1,4 @@
+// Install MFRC522 and PubSubClient in Arduino IDE Library Manager; WiFi, SPI and LittleFS are in the ESP32 core.
 #include <MFRC522.h>
 #include <LittleFS.h>
 #include <PubSubClient.h>
@@ -5,7 +6,11 @@
 #include <WiFi.h>
 #include <esp_system.h>
 #include <time.h>
-#include "secrets.h"
+const char* WIFI_SSID = "REPLACE_WITH_WIFI_NAME";
+const char* WIFI_PASSWORD = "REPLACE_WITH_WIFI_PASSWORD";
+const char* MQTT_HOST = "REPLACE_WITH_PC_LAN_IP";
+const char* MQTT_USERNAME = "atelier_l01";
+const char* MQTT_PASSWORD = "REPLACE_WITH_DEVICE_PASSWORD";
 
 const uint16_t MQTT_PORT = 1883;
 const char* DEVICE_ID = "L01";
@@ -666,9 +671,11 @@ void setup() {
     digitalWrite(BUZZER_PIN, LOW);
   }
 
-  if (String(MQTT_USERNAME).startsWith("REPLACE_") ||
+  if (String(WIFI_SSID).startsWith("REPLACE_") ||
+      String(WIFI_PASSWORD).startsWith("REPLACE_") ||
+      String(MQTT_HOST).startsWith("REPLACE_") ||
       String(MQTT_PASSWORD).startsWith("REPLACE_")) {
-    Serial.println("Set MQTT_USERNAME and MQTT_PASSWORD in secrets.h before use.");
+    Serial.println("Fill in the Wi-Fi and MQTT placeholders at the top of this sketch before use.");
     while (true) delay(1000);
   }
 
